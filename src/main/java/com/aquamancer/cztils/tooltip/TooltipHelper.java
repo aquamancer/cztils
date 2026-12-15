@@ -258,15 +258,16 @@ public class TooltipHelper {
     static {
         // curses
         // todo test removing envy
-        registerAbilityTooltip(Curse.ENVY, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_ADD), (player, tooltip) -> {
-            if (ZenithApi.getInstance().getCurrentFloor() == 1) {
+        registerAbilityTooltip(Curse.ENVY, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_ADD, ZenithScreen.CURSED_UPGRADES), (player, tooltip) -> {
+            boolean startingCurse = player.getActives().isEmpty() && player.getPassives().isEmpty();
+            if (startingCurse) {
                 tooltip.add(createSpecList(Text.literal("New trees: "), player.getInvertedSpecs()));
             } else {
                 createEnvyList(player, tooltip);
             }
         });
 
-        registerAbilityTooltip(Curse.GLUTTONY, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_ADD), (player, tooltip) -> {
+        registerAbilityTooltip(Curse.GLUTTONY, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_ADD, ZenithScreen.CURSED_UPGRADES), (player, tooltip) -> {
             Map<Rarity, List<Actives>> actives = new EnumMap<>(Rarity.class);
             for (Active active : player.getActives().values()) {
                 int rarity = active.getRarity().getLevel();
@@ -323,12 +324,13 @@ public class TooltipHelper {
             boolean hasEarthSpec = player.getSpecs().contains(Spec.EARTH);
             Passive toughness = player.getPassives().get(Passives.TOUGHNESS);
             tooltip.add(Text.empty().append(getSpecName(AbilitySpec.EARTH)).append(" tree: ").append(hasEarthSpec ? CHECK_MARK : CROSS_MARK));
-            if (ZenithApi.getInstance().getCurrentRoomType() != Room.ABILITY_SELECT) {
+            boolean startingCurse = player.getActives().isEmpty() && player.getPassives().isEmpty();
+            if (!startingCurse) {
                 tooltip.add(Text.empty().append(getAbilityName(Passives.TOUGHNESS)).append(": ").append((toughness == null) ? CROSS_MARK : toughness.getRarity().getText()));
             }
         });
 
-        registerAbilityTooltip(Curse.PESSIMISM, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_REMOVE, ZenithScreen.STATUE_OF_REGRET_ADD), (player, tooltip) -> {
+        registerAbilityTooltip(Curse.PESSIMISM, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_REMOVE, ZenithScreen.STATUE_OF_REGRET_ADD, ZenithScreen.CURSED_UPGRADES), (player, tooltip) -> {
             Collection<PartyMember> party = ZenithApi.getInstance().getParty().values();
             List<PartyMember> hasPessimism = party.stream()
                     .filter(p -> p.getCurses().contains(Curse.PESSIMISM))
@@ -364,7 +366,7 @@ public class TooltipHelper {
             prideListForTrinket.accept(player, tooltip);
         };
         registerAbilityTooltip(Curse.PRIDE, ZenithScreen.TRINKET, prideListForTrinket);
-        registerAbilityTooltip(Curse.PRIDE, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_REMOVE, ZenithScreen.STATUE_OF_REGRET_ADD), prideList);
+        registerAbilityTooltip(Curse.PRIDE, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_REMOVE, ZenithScreen.STATUE_OF_REGRET_ADD, ZenithScreen.CURSED_UPGRADES), prideList);
         registerAbilityTooltip(List.of(Gifts.FORSAKEN_GRIMOIRE, Gifts.CALLICARPAS_POINTED_HAT), ZenithScreen.ABILITY, ifHasThen(Curse.PRIDE, prideList));
         registerAbilityTooltip(Aspect.BOX, ZenithScreen.ASPECT, ifHasThen(Curse.PRIDE, prideList));
         registerSpecTooltip(List.of(ZenithScreen.ABILITY, ZenithScreen.GENEROSITY), ifHasThen(Curse.PRIDE, createPrideLine(-1)));
