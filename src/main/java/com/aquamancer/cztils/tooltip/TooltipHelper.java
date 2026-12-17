@@ -303,7 +303,7 @@ public class TooltipHelper {
             }
         });
 
-        registerAbilityTooltip(Curse.GREED, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_REMOVE, ZenithScreen.STATUE_OF_REGRET_ADD), (player, tooltip) -> {
+        registerAbilityTooltip(Curse.GREED, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_REMOVE, ZenithScreen.STATUE_OF_REGRET_ADD, ZenithScreen.CURSED_UPGRADES), (player, tooltip) -> {
             long amount = player.getGreedAmount();
             tooltip.add(Text.empty().append("Amount: -").append(String.valueOf(amount)).append("%").append(" health"));
 
