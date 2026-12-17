@@ -86,6 +86,7 @@ public final class ConfigDefaults {
                     specs.put(AbilitySpec.FLAME, 7);
                     specs.put(AbilitySpec.FROST, 8);
                     specs.put(AbilitySpec.PRISMATIC, 9);
+                    specs.put(AbilitySpec.EVENT, 10);
                     break;
                 case SHADOW:
                     specs.put(AbilitySpec.SHADOW, 0);
@@ -96,6 +97,7 @@ public final class ConfigDefaults {
                     specs.put(AbilitySpec.DAWN, 7);
                     specs.put(AbilitySpec.FROST, 8);
                     specs.put(AbilitySpec.PRISMATIC, 9);
+                    specs.put(AbilitySpec.EVENT, 10);
                     break;
                 case FLAME:
                     specs.put(AbilitySpec.FLAME, 0);
@@ -106,6 +108,7 @@ public final class ConfigDefaults {
                     specs.put(AbilitySpec.STEEL, 7);
                     specs.put(AbilitySpec.SHADOW, 8);
                     specs.put(AbilitySpec.PRISMATIC, 9);
+                    specs.put(AbilitySpec.EVENT, 10);
                     break;
                 case FROST:
                     specs.put(AbilitySpec.FROST, 0);
@@ -116,6 +119,7 @@ public final class ConfigDefaults {
                     specs.put(AbilitySpec.DAWN, 6);
                     specs.put(AbilitySpec.SHADOW, 8);
                     specs.put(AbilitySpec.PRISMATIC, 9);
+                    specs.put(AbilitySpec.EVENT, 10);
                     break;
                 case WIND:
                     specs.put(AbilitySpec.WIND, 0);
@@ -126,6 +130,7 @@ public final class ConfigDefaults {
                     specs.put(AbilitySpec.SHADOW, 9);
                     specs.put(AbilitySpec.FROST, 9);
                     specs.put(AbilitySpec.PRISMATIC, 9);
+                    specs.put(AbilitySpec.EVENT, 10);
                     break;
                 case EARTH:
                     specs.put(AbilitySpec.EARTH, 0);
@@ -136,6 +141,7 @@ public final class ConfigDefaults {
                     specs.put(AbilitySpec.FROST, 7);
                     specs.put(AbilitySpec.FLAME, 8);
                     specs.put(AbilitySpec.PRISMATIC, 9);
+                    specs.put(AbilitySpec.EVENT, 10);
                     break;
                 case DAWN:
                     specs.put(AbilitySpec.DAWN, 0);
@@ -146,6 +152,7 @@ public final class ConfigDefaults {
                     specs.put(AbilitySpec.FLAME, 7);
                     specs.put(AbilitySpec.SHADOW, 9);
                     specs.put(AbilitySpec.PRISMATIC, 9);
+                    specs.put(AbilitySpec.EVENT, 10);
                     break;
             }
             specPriority.put(spec, specs);
@@ -379,6 +386,35 @@ public final class ConfigDefaults {
         config.giftList = new ArrayList<>(giftList.get(spec));
         config.curseList = new ArrayList<>(curseList.get(spec));
         return config;
+    }
+
+    public static void repairOutdatedConfigs(Map<Spec, SpecConfig> configs) {
+        Map<Spec, SpecConfig> defaults = createDefaultSpecConfigs();
+        repairMap(configs, defaults);
+        configs.forEach((spec, config) -> {
+            SpecConfig def = defaults.get(spec);
+            repairMap(config.teammatePriority, def.teammatePriority);
+            repairMap(config.specPriority, def.specPriority);
+            repairMap(config.slotPriority, def.slotPriority);
+            matchSize(config.activeSortOrder, def.activeSortOrder);
+            matchSize(config.passiveSortOrder, def.passiveSortOrder);
+        });
+    }
+
+    private static <K, V> void repairMap(Map<K, V> fromConfig, Map<K, V> authoritative) {
+        fromConfig.keySet().retainAll(authoritative.keySet());  // remove old
+        authoritative.forEach(fromConfig::putIfAbsent);  // add new
+    }
+
+    private static <T> void matchSize(List<T> fromConfig, List<T> authoritative) {
+        int delta = fromConfig.size() - authoritative.size();
+        if (delta < 0) {
+            fromConfig.addAll(authoritative.subList(authoritative.size() + delta, authoritative.size()));
+        } else if (delta > 0) {
+            for (int i = delta; i > 0; i--) {
+                fromConfig.remove(fromConfig.size() - 1);
+            }
+        }
     }
 
     private ConfigDefaults() {}

@@ -178,5 +178,10 @@ public class ModConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean rebirthBossBarIndicator = true;
 
+    @Override
+    public void validatePostLoad() {
+        ConfigDefaults.repairOutdatedConfigs(this.specConfigs);
+    }
+
     public ModConfig() {}
 }
