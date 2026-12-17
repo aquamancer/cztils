@@ -4,7 +4,6 @@ import com.aquamancer.czlib.api.PartyMember;
 import com.aquamancer.czlib.api.ZenithApi;
 import com.aquamancer.czlib.api.abils.*;
 import com.aquamancer.czlib.api.abils.gifts.Gifts;
-import com.aquamancer.czlib.api.rooms.Room;
 import com.aquamancer.czlib.api.screens.ZenithScreen;
 import com.aquamancer.czlib.internal.TooltipParser;
 import com.aquamancer.cztils.Cztils;
@@ -18,7 +17,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
-import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -231,23 +229,11 @@ public class TooltipHelper {
         });
 
         registerAbilityTooltip(Gifts.PURGING_STONE, ZenithScreen.ABILITY, (player, tooltip) -> {
-            tooltip.addAll(createAbilityList(
-                    Text.literal("Current curses: "),
-                    player.getCurses(),
-                    (c, t) -> {
-                        t.withColor(Curse.COLOR);
-                    }
-            ));
+            tooltip.addAll(createAbilityList(Text.literal("Current curses: "), player.getCurses()));
         });
 
         registerAbilityTooltip(Gifts.STATUE_OF_REGRET, ZenithScreen.ABILITY, (player, tooltip) -> {
-            tooltip.addAll(createAbilityList(
-                    Text.literal("Current curses: "),
-                    player.getCurses(),
-                    (c, t) -> {
-                        t.withColor(Curse.COLOR);
-                    }
-            ));
+            tooltip.addAll(createAbilityList(Text.literal("Current curses: "), player.getCurses()));
         });
 
         registerAbilityTooltip(Gifts.VENOM_OF_THE_BROODMOTHER, ZenithScreen.ABILITY, (player, tooltip) -> {
@@ -318,7 +304,7 @@ public class TooltipHelper {
         });
 
         registerAbilityTooltip(Curse.GREED, List.of(ZenithScreen.ABILITY, ZenithScreen.STATUE_OF_REGRET_REMOVE, ZenithScreen.STATUE_OF_REGRET_ADD), (player, tooltip) -> {
-            long amount = player.getGreedAmount()*5;
+            long amount = player.getGreedAmount();
             tooltip.add(Text.empty().append("Amount: -").append(String.valueOf(amount)).append("%").append(" health"));
 
             boolean hasEarthSpec = player.getSpecs().contains(Spec.EARTH);
@@ -344,7 +330,7 @@ public class TooltipHelper {
 
         BiConsumer<PartyMember, List<Text>> prideListForTrinket = (player, tooltip) -> {
             player.getAbilityCounts().entrySet().stream()
-                    .filter(e -> e.getKey() != AbilitySpec.PRISMATIC)
+                    .filter(e -> e.getKey().isPrideEligible())
                     .sorted(Comparator.comparingLong((Map.Entry<AbilitySpec, Long> e) -> e.getValue()).reversed())
                     .forEach(e -> {
                         AbilitySpec spec = e.getKey();
@@ -361,7 +347,7 @@ public class TooltipHelper {
                     });
         };
         BiConsumer<PartyMember, List<Text>> prideList = (player, tooltip) -> {
-            long amount = player.getPrideAmount()*10;
+            long amount = player.getPrideAmount();
             tooltip.add(Text.empty().append(Curse.PRIDE.getText()).append(": +").append(String.valueOf(amount)).append("%"));
             prideListForTrinket.accept(player, tooltip);
         };
@@ -455,18 +441,13 @@ public class TooltipHelper {
             if (ZenithApi.getInstance().hasAchievedDiversity()) return;
             PartyMember self = ZenithApi.getInstance().getSelf().orElse(null);
             if (self == null) return;
-            Map<AbilitySpec, Long> counts = self.getAbilityCounts();
-            long unique = counts.entrySet().stream()
-                    .filter(e -> e.getValue() > 0)
-                    .count();
-
-            List<AbilitySpec> achieved = counts.entrySet().stream()
+            List<AbilitySpec> achieved = self.getAbilityCounts().entrySet().stream()
                     .filter(e -> e.getValue() > 0)
                     .map(Map.Entry::getKey)
                     .toList();
             EnumSet<AbilitySpec> remaining = AbilitySpec.getComplement(achieved);
 
-            tooltip.add(Text.empty().append(Text.literal("Progress: " + unique + "/6")));
+            tooltip.add(Text.empty().append(Text.literal("Progress: " + achieved.size() + "/6")));
             tooltip.add(createAbilitySpecList(Text.literal("Remaining: "), remaining));
         };
         registerAbilityTooltip(Passives.DIVERSITY, List.of(ZenithScreen.ABILITY, ZenithScreen.TRINKET), diversitySummary);
@@ -487,6 +468,25 @@ public class TooltipHelper {
         registerSpecTooltip(List.of(ZenithScreen.ABILITY, ZenithScreen.GENEROSITY, ZenithScreen.GRIMOIRE_ABILITY), ifHasThen(Passives.DIVERSITY, createDiversityLine(1)));
         registerSpecTooltip(List.of(ZenithScreen.CLEANSE, ZenithScreen.MUTATE), ifHasThen(Passives.DIVERSITY, createDiversityLine(-1)));
         registerAbilityTooltip(Gifts.PRISMATIC_CUBE, ZenithScreen.ABILITY, ifHasThen(Passives.DIVERSITY, diversitySummary));
+    }
+
+    static {
+        registerGlobalTooltip(ZenithScreen.CLAIM_LEGACY_ABILITY, (unused, tooltip) -> {
+            PartyMember self = ZenithApi.getInstance().getSelf().orElse(null);
+            if (self == null) return;
+            Actives ability = Actives.from(tooltip).orElse(null);
+            if (ability == null) return;
+            // todo handle potential wildcard legacies?
+            Actives replaced = self.getActives().keySet().stream()
+                    .filter(a -> a.getSlot() == ability.getSlot())
+                    .findFirst().orElse(null);
+
+            ifHasThen(Passives.DIVERSITY, createDiversityLine(1)).accept(ability.getSpec(), self, tooltip);
+            if (replaced != null) {
+                ifHasThen(Passives.DIVERSITY, createDiversityLine(-1)).accept(replaced.getSpec(), self, tooltip);
+                ifHasThen(Curse.PRIDE, createPrideLine(1)).accept(replaced.getSpec(), self, tooltip);
+            }
+        });
     }
 
     public static void onTooltip(List<Text> lines) {
@@ -534,17 +534,20 @@ public class TooltipHelper {
         return (Cztils.config.useConfigForTooltips || spec == null) ? config.getSpecName() : spec.getText();
     }
 
-    private static MutableText getSpecName(@Nullable AbilitySpec spec) {
-        if (spec == null) return getSpecName((Spec) null);
-        if (spec == AbilitySpec.PRISMATIC) {
-            return AbilitySpec.PRISMATIC.getText();
+    private static MutableText getSpecName(@Nullable AbilitySpec abilitySpec) {
+        if (abilitySpec == null) return getSpecName((Spec) null);
+        Spec spec = abilitySpec.toSpec().orElse(null);
+        if (spec == null) {
+            return abilitySpec.getText();
         }
-        return getSpecName(spec.toSpec().orElse(null));
+        return getSpecName(spec);
     }
 
     private static MutableText getAbilityName(Ability<?> ability) {
-        if (!Cztils.config.useConfigForTooltips || !(ability instanceof HasAbilitySpec a) || a.getSpec() == AbilitySpec.PRISMATIC) return ability.getText();
-        SpecConfig config = Cztils.config.specConfigs.get(a.getSpec().toSpec().orElse(null));
+        if (!Cztils.config.useConfigForTooltips || !(ability instanceof HasAbilitySpec a)) return ability.getText();
+        Spec spec = a.getSpec().toSpec().orElse(null);
+        if (spec == null) return ability.getText();
+        SpecConfig config = Cztils.config.specConfigs.get(spec);
         return Text.literal(ability.getDisplayName()).withColor(config.specColor);
     }
 
@@ -729,7 +732,7 @@ public class TooltipHelper {
 
     private static TriConsumer<AbilitySpec, PartyMember, List<Text>> createPrideLine(int delta) {
         return (spec, player, tooltip) -> {
-            if (spec == AbilitySpec.PRISMATIC) return;
+            if (!spec.isPrideEligible()) return;
             long beforeAbilities = 4 - player.getAbilityCount(spec);
             long afterAbilities = beforeAbilities + delta;
             MutableText beforeText = Text.literal(String.valueOf(beforeAbilities)).formatted((beforeAbilities < 0) ? Formatting.RED : Formatting.GREEN);

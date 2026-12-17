@@ -176,9 +176,9 @@ public class Player extends HudElement {
                     false
             );
             if (curse == Curse.GREED) {
-                icon.setSubscript(String.valueOf(player.getGreedAmount()*5) + '%');
+                icon.setSubscript(String.valueOf(player.getGreedAmount()) + '%');
             } else if (curse == Curse.PRIDE) {
-                icon.setSubscript(String.valueOf(player.getPrideAmount()*10) + '%');
+                icon.setSubscript(String.valueOf(player.getPrideAmount()) + '%');
             }
             icons.add(icon);
             i++;
