@@ -5,6 +5,7 @@
 	"mixins": [
 		"AbilityPacketListener",
 		"BossBarUpdateNameMixin",
+		"ClientPlayNetworkHandlerMixin",
 		"HealthBarMixin",
 		"InGameHudMixin",
 		"ScreenMixin"

@@ -1,4 +1,5 @@
 build.sh
+build.bat
 run/
 libs/*sources.jar
 # gradle

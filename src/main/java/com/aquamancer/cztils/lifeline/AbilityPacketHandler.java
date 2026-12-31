@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets;
 public class AbilityPacketHandler {
     private static final Gson gson = new GsonBuilder().create();
 
-    /** Sent when the player's class is updated or silence expires */
+    /** Sent when the player's class is updated or stasis expires */
     public static class ClassUpdatePacket {
         String _type = "ClassUpdatePacket";
         AbilityInfo[] abilities;
@@ -49,7 +49,7 @@ public class AbilityPacketHandler {
         @Nullable Integer initialDuration;
     }
 
-    /** Sent when the player is silenced */
+    /** Sent when the player is silenced, stasis, silence expires, or stasis expires */
     public static class PlayerStatusPacket {
         String _type = "PlayerStatusPacket";
         int silenceDuration;

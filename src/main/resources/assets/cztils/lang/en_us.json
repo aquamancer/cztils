@@ -148,5 +148,11 @@
   "text.autoconfig.cztils.option.a14.@Tooltip": "Enable logic regarding the 4 active ability limit",
 
   "text.autoconfig.cztils.option.rebirthBossBarIndicator": "Rebirth boss bar indicator",
-  "text.autoconfig.cztils.option.rebirthBossBarIndicator.@Tooltip": "Changes the grave boss bar title for players with Rebirth"
+  "text.autoconfig.cztils.option.rebirthBossBarIndicator.@Tooltip": "Changes the grave boss bar title for players with Rebirth",
+
+  "text.autoconfig.cztils.option.annilysNotifier": "Annilys notifier",
+  "text.autoconfig.cztils.option.annilysNotifier.@Tooltip": "Sends a chat message after using Annilys",
+  "text.autoconfig.cztils.option.annilysNotifier.enabled": "Enabled",
+  "text.autoconfig.cztils.option.annilysNotifier.onlyDuringBoss": "Only during boss",
+  "text.autoconfig.cztils.option.annilysNotifier.message": "Message"
 }

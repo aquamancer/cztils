@@ -178,6 +178,17 @@ public class ModConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean rebirthBossBarIndicator = true;
 
+    @ConfigEntry.Category("general")
+    @ConfigEntry.Gui.CollapsibleObject
+    @ConfigEntry.Gui.Tooltip
+    public AnnilysNotifierEntry annilysNotifier = new AnnilysNotifierEntry();
+
+    public static class AnnilysNotifierEntry {
+        public boolean enabled = true;
+        public boolean onlyDuringBoss = true;
+        public String message = "/wc anni";
+    }
+
     @Override
     public void validatePostLoad() {
         ConfigDefaults.repairOutdatedConfigs(this.specConfigs);
