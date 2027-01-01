@@ -1,6 +1,6 @@
 package com.aquamancer.cztils.mixin;
 
-import com.aquamancer.cztils.annilys.AnnilysNotifier;
+import com.aquamancer.cztils.chat.AnnilysNotifier;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.network.packet.s2c.play.OverlayMessageS2CPacket;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,4 +1,4 @@
-package com.aquamancer.cztils.annilys;
+package com.aquamancer.cztils.chat;
 
 import com.aquamancer.czlib.api.ZenithApi;
 import com.aquamancer.czlib.api.rooms.Room;
