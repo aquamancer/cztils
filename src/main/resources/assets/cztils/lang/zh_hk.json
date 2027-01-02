@@ -59,18 +59,6 @@
   "text.autoconfig.cztils.option.backgroundFill": "背景填滿顏色（argb）",
   "text.autoconfig.cztils.option.grayedOut": "灰顯顏色（argb）",
 
-  "text.autoconfig.cztils.option.activesOffsetX": "主動技能偏移 X（像素）",
-  "text.autoconfig.cztils.option.activesOffsetX.@Tooltip": "套用於主動技能圖示的水平偏移",
-
-  "text.autoconfig.cztils.option.activesOffsetY": "主動技能偏移 Y（像素）",
-  "text.autoconfig.cztils.option.activesOffsetY.@Tooltip": "套用於主動技能圖示的垂直偏移",
-
-  "text.autoconfig.cztils.option.passivesOffsetX": "被動技能偏移 X（像素）",
-  "text.autoconfig.cztils.option.passivesOffsetX.@Tooltip": "套用於被動技能圖示的水平偏移",
-
-  "text.autoconfig.cztils.option.passivesOffsetY": "被動技能偏移 Y（像素）",
-  "text.autoconfig.cztils.option.passivesOffsetY.@Tooltip": "套用於被動技能圖示的垂直偏移",
-
   "text.autoconfig.cztils.option.playerSpacing": "玩家間距（像素）",
   "text.autoconfig.cztils.option.playerSpacing.@Tooltip": "玩家項目之間的間距",
 

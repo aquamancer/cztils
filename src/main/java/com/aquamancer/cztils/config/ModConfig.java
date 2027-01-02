@@ -107,22 +107,6 @@ public class ModConfig implements ConfigData {
 
     @Category("hud")
     @Tooltip
-    public float activesOffsetX = 0;
-
-    @Category("hud")
-    @Tooltip
-    public float activesOffsetY = 0;
-
-    @Category("hud")
-    @Tooltip
-    public float passivesOffsetX = 0;
-
-    @Category("hud")
-    @Tooltip
-    public float passivesOffsetY = 0;
-
-    @Category("hud")
-    @Tooltip
     public int playerSpacing = 8;
 
     @Category("hud")

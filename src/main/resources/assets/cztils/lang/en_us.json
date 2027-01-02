@@ -59,18 +59,6 @@
   "text.autoconfig.cztils.option.backgroundFill": "Background fill color (argb)",
   "text.autoconfig.cztils.option.grayedOut": "Grayed-out color (argb)",
 
-  "text.autoconfig.cztils.option.activesOffsetX": "Actives offset X (px)",
-  "text.autoconfig.cztils.option.activesOffsetX.@Tooltip": "Horizontal offset applied to active ability icons",
-
-  "text.autoconfig.cztils.option.activesOffsetY": "Actives offset Y (px)",
-  "text.autoconfig.cztils.option.activesOffsetY.@Tooltip": "Vertical offset applied to active ability icons",
-
-  "text.autoconfig.cztils.option.passivesOffsetX": "Passives offset X (px)",
-  "text.autoconfig.cztils.option.passivesOffsetX.@Tooltip": "Horizontal offset applied to passive ability icons",
-
-  "text.autoconfig.cztils.option.passivesOffsetY": "Passives offset Y (px)",
-  "text.autoconfig.cztils.option.passivesOffsetY.@Tooltip": "Vertical offset applied to passive ability icons",
-
   "text.autoconfig.cztils.option.playerSpacing": "Player spacing (px)",
   "text.autoconfig.cztils.option.playerSpacing.@Tooltip": "Spacing between player entries",
 
