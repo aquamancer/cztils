@@ -5,6 +5,7 @@
   "text.autoconfig.cztils.category.specs": "专精",
   "text.autoconfig.cztils.category.tooltip": "工具提示",
   "text.autoconfig.cztils.category.healthbar": "生命值条",
+  "text.autoconfig.cztils.category.chat": "Chat",
   "text.autoconfig.cztils.category.general": "通用",
 
 
@@ -144,15 +145,32 @@
 
 
 
-  "text.autoconfig.cztils.option.a14": "Ascension 14+",
-  "text.autoconfig.cztils.option.a14.@Tooltip": "启用与主动技能数量上限为 4 个相关的逻辑",
-
-  "text.autoconfig.cztils.option.rebirthBossBarIndicator": "重生 Boss 血量条指示器",
-  "text.autoconfig.cztils.option.rebirthBossBarIndicator.@Tooltip": "为拥有重生（Rebirth）的玩家更改墓碑计时器 Boss 血量条的标题",
-
   "text.autoconfig.cztils.option.annilysNotifier": "Annilys 通知器",
   "text.autoconfig.cztils.option.annilysNotifier.@Tooltip": "使用 Annilys 后在聊天栏发送消息",
   "text.autoconfig.cztils.option.annilysNotifier.enabled": "启用",
   "text.autoconfig.cztils.option.annilysNotifier.onlyDuringBoss": "仅限 Boss 战期间",
-  "text.autoconfig.cztils.option.annilysNotifier.message": "消息"
+  "text.autoconfig.cztils.option.annilysNotifier.message": "消息",
+
+  "text.autoconfig.cztils.option.restartListener": "重新开始通知器",
+  "text.autoconfig.cztils.option.restartListener.@Tooltip": "当队友在聊天栏发送重新开始游戏的消息时播放音效",
+  "text.autoconfig.cztils.option.restartListener.enabled": "启用",
+  "text.autoconfig.cztils.option.restartListener.verifySender": "验证发送者",
+  "text.autoconfig.cztils.option.restartListener.verifySender.@Tooltip": "要求确认发送者位于相同世界、属于同一队伍，或消息是在 <wc> 中发送",
+  "text.autoconfig.cztils.option.restartListener.roomDisabled": "房间启用至",
+  "text.autoconfig.cztils.option.restartListener.roomDisabled.@Tooltip": "此功能在第 1 层启用至该房间编号",
+  "text.autoconfig.cztils.option.restartListener.sound": "音效",
+  "text.autoconfig.cztils.option.restartListener.volume": "音量",
+  "text.autoconfig.cztils.option.restartListener.volume.@Tooltip": "范围：[0, 1/<Master Volume>]",
+  "text.autoconfig.cztils.option.restartListener.pitch": "音调",
+  "text.autoconfig.cztils.option.restartListener.pitch.@Tooltip": "范围：[0.5, 2.0]",
+  "text.autoconfig.cztils.option.restartListener.restartRegex": "重新开始正则表达式",
+  "text.autoconfig.cztils.option.restartListener.restartRegex.@Tooltip": "当此正则表达式匹配玩家消息中的任意部分时播放音效（Matcher.find()）",
+
+
+
+  "text.autoconfig.cztils.option.a14": "Ascension 14+",
+  "text.autoconfig.cztils.option.a14.@Tooltip": "启用与主动技能数量上限为 4 个相关的逻辑",
+
+  "text.autoconfig.cztils.option.rebirthBossBarIndicator": "重生 Boss 血量条指示器",
+  "text.autoconfig.cztils.option.rebirthBossBarIndicator.@Tooltip": "为拥有重生（Rebirth）的玩家更改墓碑计时器 Boss 血量条的标题"
 }

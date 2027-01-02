@@ -2,6 +2,7 @@ package com.aquamancer.cztils.config;
 
 import com.aquamancer.czlib.api.abils.Spec;
 import com.aquamancer.cztils.Cztils;
+import com.aquamancer.cztils.chat.RestartListener;
 import com.aquamancer.cztils.config.custom.SpecConfig;
 import com.aquamancer.cztils.hud.Hud;
 import com.aquamancer.cztils.hud.Player;
@@ -170,6 +171,42 @@ public class ModConfig implements ConfigData {
     }
 
 
+    @ConfigEntry.Category("chat")
+    @ConfigEntry.Gui.CollapsibleObject
+    @ConfigEntry.Gui.Tooltip
+    public AnnilysNotifierEntry annilysNotifier = new AnnilysNotifierEntry();
+
+    @ConfigEntry.Category("chat")
+    @ConfigEntry.Gui.CollapsibleObject
+    @ConfigEntry.Gui.Tooltip
+    public RestartListenerEntry restartListener = new RestartListenerEntry();
+
+    public static class AnnilysNotifierEntry {
+        public boolean enabled = true;
+        public boolean onlyDuringBoss = true;
+        public String message = "/wc anni";
+    }
+
+    public static class RestartListenerEntry {
+        public boolean enabled = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean verifySender = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public int roomDisabled = 1;
+        public String sound = "minecraft:entity.player.levelup";  // same as whisper ding
+
+        @ConfigEntry.Gui.Tooltip
+        public float volume = 1.0f;
+
+        @ConfigEntry.Gui.Tooltip
+        public float pitch = 0.6f;  // slightly different from whisper ding (0.5f)
+
+        @ConfigEntry.Gui.Tooltip
+        public String restartRegex = RestartListener.DEFAULT_RESTART.pattern();
+    }
+
     @ConfigEntry.Category("general")
     @ConfigEntry.Gui.Tooltip
     public boolean a14 = true;
@@ -177,17 +214,6 @@ public class ModConfig implements ConfigData {
     @ConfigEntry.Category("general")
     @ConfigEntry.Gui.Tooltip
     public boolean rebirthBossBarIndicator = true;
-
-    @ConfigEntry.Category("general")
-    @ConfigEntry.Gui.CollapsibleObject
-    @ConfigEntry.Gui.Tooltip
-    public AnnilysNotifierEntry annilysNotifier = new AnnilysNotifierEntry();
-
-    public static class AnnilysNotifierEntry {
-        public boolean enabled = true;
-        public boolean onlyDuringBoss = true;
-        public String message = "/wc anni";
-    }
 
     @Override
     public void validatePostLoad() {

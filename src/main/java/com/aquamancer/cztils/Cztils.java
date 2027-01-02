@@ -3,6 +3,7 @@ package com.aquamancer.cztils;
 import com.aquamancer.czlib.api.PartyMember;
 import com.aquamancer.czlib.api.ZenithApi;
 import com.aquamancer.czlib.api.abils.Spec;
+import com.aquamancer.cztils.chat.RestartListener;
 import com.aquamancer.cztils.config.ModConfig;
 import com.aquamancer.cztils.config.custom.CustomAnnots;
 import com.aquamancer.cztils.config.custom.SpecConfig;
@@ -30,9 +31,13 @@ public class Cztils implements ClientModInitializer {
 		ConfigHolder<ModConfig> configHolder = AutoConfig.register(ModConfig.class, GsonConfigSerializer::new);
 		config = configHolder.getConfig();
 		CustomAnnots.init();
+
 		config.specConfigs.values().forEach(SpecConfig::updateEnumSets);
-		configHolder.registerSaveListener((a, b) -> {
+		RestartListener.setRestartRegex(config.restartListener.restartRegex);
+
+		configHolder.registerSaveListener((a, c) -> {
 			hud.rebuild();
+			RestartListener.setRestartRegex(c.restartListener.restartRegex);
 			return ActionResult.PASS;
 		});
 

@@ -5,6 +5,7 @@
   "text.autoconfig.cztils.category.specs": "Specs",
   "text.autoconfig.cztils.category.tooltip": "Tooltips",
   "text.autoconfig.cztils.category.healthbar": "Health Bar",
+  "text.autoconfig.cztils.category.chat": "Chat",
   "text.autoconfig.cztils.category.general": "General",
 
 
@@ -144,15 +145,32 @@
 
 
 
-  "text.autoconfig.cztils.option.a14": "Ascension 14+",
-  "text.autoconfig.cztils.option.a14.@Tooltip": "Enable logic regarding the 4 active ability limit",
-
-  "text.autoconfig.cztils.option.rebirthBossBarIndicator": "Rebirth boss bar indicator",
-  "text.autoconfig.cztils.option.rebirthBossBarIndicator.@Tooltip": "Changes the grave boss bar title for players with Rebirth",
-
   "text.autoconfig.cztils.option.annilysNotifier": "Annilys notifier",
   "text.autoconfig.cztils.option.annilysNotifier.@Tooltip": "Sends a chat message after using Annilys",
   "text.autoconfig.cztils.option.annilysNotifier.enabled": "Enabled",
   "text.autoconfig.cztils.option.annilysNotifier.onlyDuringBoss": "Only during boss",
-  "text.autoconfig.cztils.option.annilysNotifier.message": "Message"
+  "text.autoconfig.cztils.option.annilysNotifier.message": "Message",
+
+  "text.autoconfig.cztils.option.restartListener": "Restart notifier",
+  "text.autoconfig.cztils.option.restartListener.@Tooltip": "Plays a sound when a teammate sends a chat message to restart the run",
+  "text.autoconfig.cztils.option.restartListener.enabled": "Enabled",
+  "text.autoconfig.cztils.option.restartListener.verifySender": "Verify sender",
+  "text.autoconfig.cztils.option.restartListener.verifySender.@Tooltip": "Require verification that the sender is in the same world, a party member, or sent in <wc>",
+  "text.autoconfig.cztils.option.restartListener.roomDisabled": "Room enabled until",
+  "text.autoconfig.cztils.option.restartListener.roomDisabled.@Tooltip": "Enabled until this room number in Floor 1",
+  "text.autoconfig.cztils.option.restartListener.sound": "Sound",
+  "text.autoconfig.cztils.option.restartListener.volume": "Volume",
+  "text.autoconfig.cztils.option.restartListener.volume.@Tooltip": "Range: [0, 1/<Master Volume>]",
+  "text.autoconfig.cztils.option.restartListener.pitch": "Pitch",
+  "text.autoconfig.cztils.option.restartListener.pitch.@Tooltip": "Range: [0.5, 2.0]",
+  "text.autoconfig.cztils.option.restartListener.restartRegex": "Restart regex",
+  "text.autoconfig.cztils.option.restartListener.restartRegex.@Tooltip": "Play the sound if this regex matches any portion of a player's message (Matcher.find())",
+
+
+
+  "text.autoconfig.cztils.option.a14": "Ascension 14+",
+  "text.autoconfig.cztils.option.a14.@Tooltip": "Enable logic regarding the 4 active ability limit",
+
+  "text.autoconfig.cztils.option.rebirthBossBarIndicator": "Rebirth boss bar indicator",
+  "text.autoconfig.cztils.option.rebirthBossBarIndicator.@Tooltip": "Changes the grave boss bar title for players with Rebirth"
 }
